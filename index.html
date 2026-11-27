@@ -38,6 +38,23 @@
       integrity="sha384-FYLKjwG3aohNhNZoVG8sY/5ntunm+MqylL90Q+rT3OM7AwV9/BKFjk/RjoIpIgsI"
       crossorigin="anonymous"
     ></script>
+    <script>
+      // Must be defined before the Sentry Loader script below, which calls it.
+      window.sentryOnLoad = function () {
+        // Only report errors coming from this app's code, not from browser extensions
+        // or other scripts injected into the page.
+        Sentry.init({
+          // Errors whose stack trace points somewhere else are dropped: this page
+          // (src/*.js, inline Alpine expressions) and the CDN libraries it loads.
+          allowUrls: [window.location.origin, /^https:\/\/cdn\.jsdelivr\.net\//],
+          denyUrls: [/^(chrome|moz|safari|safari-web|ms-browser)-extension:\/\//, /^chrome:\/\//],
+          // Plain-string rejections carry no stack trace, so the URL filters can't
+          // catch them. These come from an extension ("Request timeout
+          // predictionDistributor.getValue", "...availableTextCheckLanguagesDistributor...").
+          ignoreErrors: [/Request timeout \w+Distributor\.getValue/],
+        });
+      };
+    </script>
     <script src='https://js.sentry-cdn.com/9984f4ed07f54d7ca6107525f0d990a1.min.js' crossorigin="anonymous"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNWHWW4QYB"></script>
