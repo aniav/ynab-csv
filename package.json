@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
-    "alpinejs": "3.17.5",
+    "alpinejs": "3.17.6",
     "bootstrap": "5.3.9",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
@@ -38,9 +38,15 @@
     "papaparse": "5.7.1"
   },
   "overrides": {
-    "glob": "^14.0.6",
+    "glob": {
+      ".": "^14.0.8",
+      "minimatch": "^11.0.11"
+    },
     "test-exclude": {
-      "minimatch": "^11.0.9"
+      "minimatch": "^11.0.11"
     }
+  },
+  "allowScripts": {
+    "@parcel/watcher": false
   }
 }
